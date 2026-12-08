@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite the version used."
+title: ARTCLUE
+type: software
+version: 0.3.0
+authors:
+  - family-names: Tzortzakakis
+    given-names: Ioannis K.
+repository-code: "https://github.com/itzortzak/art4clue"
