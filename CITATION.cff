@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Please cite the version used."
 title: ARTCLUE
 type: software
-version: 0.3.0
+version: 0.3.1
 authors:
   - family-names: Tzortzakakis
     given-names: Ioannis K.
