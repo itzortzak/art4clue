@@ -10,6 +10,11 @@
 - Added achievements for a first completion, a first perfect result and completed thematic routes, derived from existing local progress.
 - Updated the scoped offline cache, included install icons, and expanded the validation suite.
 
+## 0.3.1 — Web preview
+
+- Opened all 40 main cases and 400 thematic levels without payment. Entries 21–40 are practice rounds built from the public questions.
+- Removed access and purchase notices from the web interface.
+
 ## 0.3.0 — Web preview
 
 - Imported the bilingual web application, with 20 main cases, 200 thematic levels, 660 questions, 20 artwork images and 220 locked catalogue entries.

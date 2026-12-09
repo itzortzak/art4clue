@@ -1,4 +1,4 @@
-# ARTCLUE — Web preview 0.3.0
+# ARTCLUE — Web preview 0.3.1
 
 Δίγλωσσο εκπαιδευτικό παιχνίδι ιστορίας της τέχνης / Bilingual educational art history game.
 
@@ -14,7 +14,7 @@
 
 Choose a language, then open a main case or a thematic route. Examine the artwork, enlarge the image and read the feedback after each answer. The result screen gives the score, artwork details and the museum source. Save an entry to revisit it in My Museum, where achievements are displayed as you earn them.
 
-The public preview includes 20 main cases, 200 thematic levels, 660 question records, 20 artworks and 220 locked catalogue entries consisting of listing metadata only. The Android source and premium questions and answers are separate from this repository.
+The public preview has 40 main cases and 40 levels per route across 10 routes. Entries 21–40 are practice rounds drawn from the 660 public questions. All 440 entries are playable without payment. Progress is stored locally in the browser.
 
 ## Run locally
 
@@ -34,6 +34,6 @@ See [PROJECT_STATUS.md](PROJECT_STATUS.md) and [QA_REPORT.md](QA_REPORT.md) for 
 
 ## Citation
 
-Tzortzakakis, I. K. (2026). *ARTCLUE* (Web preview 0.3.0) [Computer software]. GitHub. https://github.com/itzortzak/art4clue
+Tzortzakakis, I. K. (2026). *ARTCLUE* (Web preview 0.3.1) [Computer software]. GitHub. https://github.com/itzortzak/art4clue
 
 The Metropolitan Museum of Art catalogue links in the artwork list identify the public-domain museum images. Public repository visibility does not grant an open-source licence for the original game text and code.

@@ -18,14 +18,14 @@
 | 5–6 — Learning design and interface | Targeted improvements in navigation, focus, artwork details and earned achievements from local progress. Full gameplay and design review pending. |
 | 7–9 — Technical, accessibility and QA | Five local tests and syntax checks passed. Seven tests passed in the latest application commit’s GitHub Actions run. The browser suite passed in three engines including offline reload. Axe scans passed on the home screen in both themes, the artwork viewer, quiz and results. Full manual accessibility assessment is pending. See [QA_REPORT.md](QA_REPORT.md). |
 | 10 — Documentation and citation | Updated preview usage, citation, changelog, artwork documentation and privacy policy. |
-| 11 — Public distribution boundary | The 220 locked records were unchanged and validated against the public metadata allowlist. |
+| 11 — Public distribution boundary | All 440 web entries are playable. Entries 21–40 in each series are practice rounds using questions from the existing public bank. Android content stays outside this repository. |
 | 12 — Release, Pages and DOI | Preview deployed and smoke-tested. v1.0.0 gates pending. No ARTCLUE Zenodo DOI located in the public search. |
 
 Continue on `release/v1.0.0-preparation`. Keep each change tied to evidence and record fresh test results before publishing.
 
 ## Next executable step
 
-Open `content.json` on this branch and start with the 20 free entries whose `routeIds` contain `classical-body`. Review the visual evidence in each linked museum object and replace generic applied questions before checking the other two answers. Follow the remaining route counts in `EDITORIAL_NOTES.md`. Finish source and bilingual review, higher-resolution image validation and manual accessibility checks before tagging or merging for release.
+Open `content.json` on this branch and start with the 20 source entries whose `routeIds` contain `classical-body`. Revise the source entries directly so their practice rounds inherit the improvements. Review the visual evidence in each linked museum object and replace generic applied questions before checking the other two answers. Follow the remaining route counts in `EDITORIAL_NOTES.md`. Finish source and bilingual review, higher-resolution image validation and manual accessibility checks before tagging or merging for release.
 
 ## Zenodo after approval of archival terms
 

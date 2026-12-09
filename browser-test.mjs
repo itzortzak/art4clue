@@ -5,6 +5,7 @@ import { readFile } from "node:fs/promises";
 import { extname, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium, firefox, webkit } from "playwright";
+import { expandPracticeCases } from "./logic.js";
 
 const require = createRequire(import.meta.url);
 const axeFile = require.resolve("axe-core/axe.min.js");
@@ -51,6 +52,7 @@ await new Promise((resolve, reject) => {
 });
 const base = "http://127.0.0.1:" + server.address().port + "/art4clue/";
 const data = JSON.parse(await readFile(new URL("content.json", import.meta.url), "utf8"));
+data.cases = expandPracticeCases(data.cases);
 const game = data.cases[0];
 const engines = { chromium, firefox, webkit };
 const sizes = [{ width: 320, height: 700 }, { width: 768, height: 1024 }, { width: 1440, height: 900 }];
@@ -108,10 +110,13 @@ async function browse(browser, viewport, audit) {
     await page.getByRole("button", { name: "Open " + route.title.en }).click();
     await page.getByRole("heading", { name: route.title.en, exact: true }).waitFor();
     await assertPressed(nav.getByRole("link", { name: "Thematic routes" }), "page");
-    await page.getByLabel("Access filter").selectOption("PREMIUM");
-    assert.equal(await page.locator("main .locked-card").count(), 20);
-    await page.getByLabel("Access filter").selectOption("FREE");
-    assert.equal(await page.locator("main .exhibit-card").count(), 20);
+    assert.equal(await page.locator("main .exhibit-card").count(), 40);
+    assert.equal(await page.getByLabel("Access filter").count(), 0);
+    const last = data.cases.find(entry => entry.id === route.caseIds.at(-1));
+    await page.getByRole("button", { name: "Open " + last.title.en, exact: true }).click();
+    await page.getByRole("button", { name: "Examine the artwork" }).click();
+    await page.getByRole("heading", { name: last.questions[0].prompt.en }).waitFor();
+    await page.getByRole("button", { name: "Back", exact: true }).click();
     const temple = data.cases.find(entry => entry.id === "route-architecture-ages-02");
     await page.getByRole("button", { name: "Open " + temple.title.en }).click();
     await page.getByRole("heading", { name: temple.title.en, exact: true }).waitFor();
@@ -157,11 +162,16 @@ async function browse(browser, viewport, audit) {
     await page.getByText("First 100% score", { exact: true }).waitFor();
     await widthFits(page);
 
-    const locked = data.cases.find(entry => entry.access === "PREMIUM");
-    await page.goto(base + "#case/" + locked.id);
-    await page.getByRole("heading", { name: "ARTCLUE+" }).waitFor();
-    assert.equal(await page.locator("main img").count(), 0);
-    assert.equal(await page.getByRole("button", { name: "Examine the artwork" }).count(), 0);
+    const practice = data.cases.find(entry => entry.id === "case-21");
+    await page.goto(base + "#case/" + practice.id);
+    await page.getByRole("button", { name: "Examine the artwork" }).click();
+    for (const [index, question] of practice.questions.entries()) {
+      await page.getByRole("button", { name: question.options[question.correctIndex].en, exact: true }).click();
+      await page.getByRole("button", { name: "Check answer" }).click();
+      await page.getByText("Correct answer", { exact: true }).waitFor();
+      await page.getByRole("button", { name: index === practice.questions.length - 1 ? "Show result" : "Next question" }).click();
+    }
+    await page.getByRole("heading", { name: "Result: 100%" }).waitFor();
     assert.deepEqual(errors, []);
   } finally {
     await context.close();

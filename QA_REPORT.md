@@ -22,3 +22,7 @@
 - Check keyboard focus, screen-reader announcements and reading order in the catalogue, all quiz states and the image viewer. Include zoom and reflow at the 320 CSS pixel equivalent, portrait and landscape, and text-spacing overrides. Repeat the representative checks on a physical touch device.
 - Verify installation from the deployed site and reopening without a connection on the intended platforms. The Playwright suite verifies offline reload using cached assets.
 - Verify final GitHub Pages checks on the actual release commit after the content, rights and accessibility gates have been closed.
+
+## Open-level preview update
+
+The tests now validate all 440 entries, including the 220 practice rounds and correct answers after reordering. Browser regression tests open the final thematic level and complete a practice round end to end.

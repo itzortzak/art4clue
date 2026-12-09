@@ -1,12 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
-import { achievementProgress, completion, dailyCase, record, scorePercent, toggleSaved, zoomStep } from "./logic.js";
+import { achievementProgress, completion, expandPracticeCases, dailyCase, record, scorePercent, toggleSaved, zoomStep } from "./logic.js";
 
 const read = path => readFileSync(new URL(path, import.meta.url), "utf8");
-const { cases, routes } = JSON.parse(read("./content.json"));
-const free = cases.filter(entry => entry.access === "FREE");
-const locked = cases.filter(entry => entry.access === "PREMIUM");
+const raw = JSON.parse(read("./content.json"));
+const { routes } = raw;
+const cases = expandPracticeCases(raw.cases);
 const languages = ["el", "en"];
 const normal = value => value.normalize("NFKC").trim().toLowerCase();
 const byId = new Map(cases.map(entry => [entry.id, entry]));
@@ -18,18 +18,14 @@ function isBilingual(field) {
 
 test("public catalogue and route membership", () => {
   assert.equal(byId.size, cases.length);
-  assert.equal(free.length, 220);
-  assert.equal(locked.length, 220);
-  assert.equal(cases.length, free.length + locked.length);
-  assert.equal(free.filter(entry => entry.routeIds.length === 0).length, 20);
-  assert.equal(locked.filter(entry => entry.routeIds.length === 0).length, 20);
+  assert.equal(cases.length, 440);
+  assert.equal(cases.filter(entry => !entry.routeIds.length).length, 40);
   assert.equal(routes.length, 10);
   const routed = new Set();
   for (const route of routes) {
     isBilingual(route.title);
     isBilingual(route.description);
     assert.equal(route.caseIds.length, 40);
-    assert.equal(route.caseIds.filter(id => byId.get(id)?.access === "FREE").length, 20);
     for (const id of route.caseIds) {
       assert.ok(!routed.has(id), id);
       routed.add(id);
@@ -37,16 +33,11 @@ test("public catalogue and route membership", () => {
     }
   }
   assert.equal(routed.size, cases.filter(entry => entry.routeIds.length > 0).length);
-  for (const entry of locked) {
-    assert.deepEqual(Object.keys(entry).sort(), ["access", "id", "number", "routeIds", "title"]);
-    assert.ok(entry.number >= 21 && entry.number <= 40);
-    isBilingual(entry.title);
-  }
 });
 
 test("questions have bilingual options and a single valid answer index", () => {
   const ids = new Set();
-  for (const entry of free) {
+  for (const entry of cases) {
     for (const field of ["title", "subtitle", "learningObjective", "openingClue", "evidenceReveal"]) {
       isBilingual(entry[field]);
     }
@@ -67,12 +58,12 @@ test("questions have bilingual options and a single valid answer index", () => {
       if (question.sourceUrl) assert.match(question.sourceUrl, museumUrl);
     }
   }
-  assert.equal(ids.size, 660);
+  assert.equal(ids.size, 1320);
 });
 
 test("artwork assets and museum metadata agree across levels", () => {
   const unique = new Map();
-  for (const entry of free) {
+  for (const entry of cases) {
     const { id, ...art } = entry.artwork;
     for (const field of ["title", "artist", "date", "medium", "museum", "creditLine", "rights", "altText"]) {
       isBilingual(art[field]);
@@ -107,9 +98,9 @@ test("progress, daily assignment and zoom remain stable for saved games", () => 
   assert.equal(zoomStep(4, 1), 4);
   assert.equal(zoomStep(1, -1), 1);
   assert.equal(zoomStep(1, 1), 1.5);
-  assert.deepEqual(completion(free, { [free[0].id]: { attempts: 1 } }), { count: 1, total: 220 });
+  assert.deepEqual(completion(cases, { [cases[0].id]: { attempts: 1 } }), { count: 1, total: 440 });
   const a = dailyCase(cases, new Date(2026, 11, 9));
-  assert.equal(a.access, "FREE");
+  assert.ok(!a.practiceOf);
   assert.equal(a.routeIds.length, 0);
   assert.equal(dailyCase(cases, new Date(2026, 11, 29)).id, a.id);
 });
@@ -123,7 +114,7 @@ test("manifest entry points are relative to the project and resolve locally", ()
 });
 
 test("thematic recognition keys agree with the artwork record", () => {
-  for (const entry of free.filter(item => item.routeIds.length)) {
+  for (const entry of cases.filter(item => item.routeIds.length && !item.practiceOf)) {
     const [attribution, medium] = entry.questions;
     const a = entry.artwork;
     assert.equal(medium.options[medium.correctIndex].en, a.medium.en, entry.id);
@@ -137,7 +128,7 @@ test("thematic recognition keys agree with the artwork record", () => {
 
 test("achievements derive from established public progress", () => {
   const route = routes[0];
-  const available = route.caseIds.filter(id => byId.get(id)?.access === "FREE");
+  const available = route.caseIds;
   const progress = Object.fromEntries(available.map(id => [id, { best: 66, attempts: 1 }]));
   assert.deepEqual(achievementProgress(cases, routes, {}), {
     started: false, perfect: false, finishedRoutes: []
@@ -149,4 +140,23 @@ test("achievements derive from established public progress", () => {
   assert.equal(achievementProgress(cases, routes, progress).perfect, true);
   delete progress[available[1]];
   assert.deepEqual(achievementProgress(cases, routes, progress).finishedRoutes, []);
+});
+
+test("each practice entry has a playable source and preserves correct answers", () => {
+  const sources = new Map(cases.filter(entry => !entry.practiceOf).map(entry => [entry.id, entry]));
+  const practice = cases.filter(entry => entry.practiceOf);
+  assert.equal(practice.length, 220);
+  for (const entry of practice) {
+    const source = sources.get(entry.practiceOf);
+    assert.ok(source, entry.id);
+    assert.equal(entry.number, source.number + 20);
+    assert.deepEqual(entry.routeIds, source.routeIds);
+    assert.equal(entry.artwork.metObjectId, source.artwork.metObjectId);
+    assert.equal(entry.questions.length, 3);
+    const original = [...source.questions.slice(1), source.questions[0]];
+    for (const [index, question] of entry.questions.entries()) {
+      assert.notEqual(question.id, original[index].id);
+      assert.deepEqual(question.options[question.correctIndex], original[index].options[original[index].correctIndex]);
+    }
+  }
 });
