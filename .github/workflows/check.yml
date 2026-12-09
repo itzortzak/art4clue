@@ -25,6 +25,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - run: npm install --no-save --ignore-scripts playwright@1.57.0
+      - run: npm install --no-save --ignore-scripts playwright@1.57.0 axe-core@4.11.0
       - run: npx playwright install --with-deps ${{ matrix.browser }}
       - run: node browser-test.mjs ${{ matrix.browser }}

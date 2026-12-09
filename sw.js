@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "art4clue-preview-";
-const CACHE = CACHE_PREFIX + "0.3.0-2";
+const CACHE = CACHE_PREFIX + "0.3.0-3";
 const ARTWORKS = [
   204758, 253370, 254502, 337058, 435702, 436105, 436282, 436453, 436575,
   437245, 437310, 437372, 437536, 437826, 437881, 437903, 437986, 45434, 459016, 547802
@@ -7,7 +7,7 @@ const ARTWORKS = [
 const SHELL = "./index.html";
 const FILES = [
   SHELL, "./style.css", "./app.js", "./logic.js", "./manifest.webmanifest",
-  "./icon.svg", "./content.json", ...ARTWORKS.map(id => "./artworks/" + id + ".webp")
+  "./icon.svg", "./icon-192.png", "./icon-512.png", "./content.json", ...ARTWORKS.map(id => "./artworks/" + id + ".webp")
 ];
 const urls = new Set(FILES.map(path => new URL(path, self.registration.scope).href));
 

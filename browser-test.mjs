@@ -1,10 +1,13 @@
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
+import { createRequire } from "node:module";
 import { readFile } from "node:fs/promises";
 import { extname, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium, firefox, webkit } from "playwright";
 
+const require = createRequire(import.meta.url);
+const axeFile = require.resolve("axe-core/axe.min.js");
 const root = fileURLToPath(new URL(".", import.meta.url));
 const types = {
   ".html": "text/html",
@@ -13,6 +16,7 @@ const types = {
   ".json": "application/json",
   ".webmanifest": "application/manifest+json",
   ".svg": "image/svg+xml",
+  ".png": "image/png",
   ".webp": "image/webp"
 };
 
@@ -24,6 +28,10 @@ const server = createServer(async (req, res) => {
   }
   const path = new URL(req.url, "http://localhost").pathname;
   const prefix = "/art4clue/";
+  if (path === prefix + "axe-test.js") {
+    res.writeHead(200, { "Content-Type": "text/javascript" }).end(await readFile(axeFile));
+    return;
+  }
   const relativized = path.slice(prefix.length) || "index.html";
   const file = resolve(root, relativized);
   if (!path.startsWith(prefix) || !file.startsWith(resolve(root) + sep) || !types[extname(file)]) {
@@ -56,7 +64,19 @@ async function assertPressed(link, val) {
   assert.equal(await link.getAttribute("aria-current"), val);
 }
 
-async function browse(browser, viewport) {
+async function accessibility(page, screen) {
+  const available = await page.evaluate(() => Boolean(window.axe));
+  if (!available) await page.addScriptTag({ url: base + "axe-test.js" });
+  const result = await page.evaluate(() => window.axe.run({
+    runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }
+  }));
+  assert.deepEqual(result.violations.map(rule => ({
+    id: rule.id, nodes: rule.nodes.map(node => node.target)
+  })), [], "Accessibility rules violated on " + screen);
+  console.log("Chromium WCAG-tagged scan passed on " + screen);
+}
+
+async function browse(browser, viewport, audit) {
   const context = await browser.newContext({ viewport });
   try {
     const page = await context.newPage();
@@ -66,6 +86,12 @@ async function browse(browser, viewport) {
     await page.goto(base);
     await page.getByRole("heading", { name: "Παρατήρησε. Ερμήνευσε. Ανακάλυψε." }).waitFor();
     assert.equal(await page.locator("html").getAttribute("lang"), "el");
+    if (audit) {
+      await accessibility(page, "Greek home, light theme");
+      await page.locator("#theme").click();
+      await accessibility(page, "Greek home, dark theme");
+      await page.locator("#theme").click();
+    }
     await widthFits(page);
 
     const nav = page.getByRole("navigation");
@@ -89,10 +115,12 @@ async function browse(browser, viewport) {
     const dialog = page.getByRole("dialog");
     await dialog.getByRole("button", { name: "Zoom in" }).click();
     assert.equal(await dialog.locator("output").textContent(), "150%");
+    if (audit) await accessibility(page, "artwork magnifier");
     await page.keyboard.press("Escape");
     await dialog.waitFor({ state: "hidden" });
     assert.equal(await zoom.evaluate(el => el === document.activeElement), true);
     await page.getByRole("button", { name: "Examine the artwork" }).click();
+    if (audit) await accessibility(page, "quiz");
     for (const [index, question] of game.questions.entries()) {
       await page.getByRole("button", { name: question.options[question.correctIndex].en, exact: true }).click();
       await page.getByRole("button", { name: "Check answer" }).click();
@@ -102,6 +130,7 @@ async function browse(browser, viewport) {
     }
     await page.getByRole("heading", { name: "Result: 100%" }).waitFor();
     await page.getByText("Accession number JP1847").waitFor();
+    if (audit) await accessibility(page, "results");
     await page.getByRole("button", { name: "Add to museum" }).click();
     assert.equal(await page.getByRole("button", { name: "Remove from museum" }).evaluate(el => el === document.activeElement), true);
     await page.reload();
@@ -143,7 +172,7 @@ try {
     const browser = await engines[name].launch();
     try {
       for (const size of sizes) {
-        await browse(browser, size);
+        await browse(browser, size, name === "chromium" && size.width === 320);
         console.log(name + " " + size.width + "×" + size.height + " passed");
       }
       await offline(browser);

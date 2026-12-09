@@ -18,9 +18,13 @@ The game uses the reign of Augustus in the caption and period questions. It pres
 
 Revised the third question in the remaining fifteen architecture levels. Each of the twenty public levels now connects this question to the displayed work. El Greco’s Toledo supports analysis of tone, skyline and pictorial topography. Panini’s gallery supports analysis of spatial articulation, scale and collecting. Pissarro’s boulevard supports study of viewpoint, street depth and urban use. The repeated catalogue-answer questions remain in use while route-wide review proceeds.
 
+## Women Artists
+
+Revised the applied question and corresponding feedback in all twenty public levels. The three Met collection records support close reading of Gentileschi’s dramatic composition, Bonheur’s observational practice and exhibition history, and Villers’s portrayal of drawing and the history of attribution. The links appear with the relevant feedback.
+
 ## Question bank findings
 
-The public bank contains 660 entries. Comparing English wording and unordered choices yields 463 distinct combinations after the changes, up from 454. A repeated combination can depend on the displayed artwork. For all 200 thematic levels, the keyed first and second answers agree with the artwork record’s attribution and medium, or the shared Augustan chronology for Dendur. This does not evaluate the plausibility of distractors. The automated test validates the stored answer and the uniqueness of option strings. Historical correctness and educational suitability still require item-level review. The thematic bank has 173 levels with generic third-question feedback remaining. Review each route against the displayed artwork and replace those items with specific observation, comparison and interpretation tasks before declaring the bank final.
+The public bank contains 660 entries. Comparing English wording and unordered choices yields 463 distinct combinations after the changes, up from 454. A repeated combination can depend on the displayed artwork. For all 200 thematic levels, the keyed first and second answers agree with the artwork record’s attribution and medium, or the shared Augustan chronology for Dendur. This does not evaluate the plausibility of distractors. The automated test validates the stored answer and the uniqueness of option strings. Historical correctness and educational suitability still require item-level review. The thematic bank has 153 levels with generic third-question feedback remaining. Review each route against the displayed artwork and replace those items with specific observation, comparison and interpretation tasks before declaring the bank final.
 
 ## References
 
