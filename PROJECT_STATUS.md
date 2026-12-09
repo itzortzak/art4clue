@@ -15,10 +15,10 @@
 | --- | --- |
 | 1 — Repository baseline | Verified and recorded |
 | 2–4 — Scientific, bilingual and artwork editing | Twenty catalogue records and local images reviewed. Dendur and Villers corrections completed. Remaining question and language review tracked in editorial notes. |
-| 5–6 — Learning design and interface | Pending gameplay and screen review |
-| 7–9 — Technical, accessibility and QA | Baseline CI recorded. New checks pending |
-| 10 — Documentation and citation | Preview README, image list and citation metadata exist |
-| 11 — Public distribution boundary | Baseline schema test exists. Independent distribution review pending |
+| 5–6 — Learning design and interface | Targeted improvements in navigation, focus and artwork details. Full gameplay and design review pending. |
+| 7–9 — Technical, accessibility and QA | Five local tests and syntax checks passed. Browser matrix queued when the pull request opens. See [QA_REPORT.md](QA_REPORT.md). |
+| 10 — Documentation and citation | Updated preview usage, citation, changelog, artwork documentation and privacy policy. |
+| 11 — Public distribution boundary | The 220 locked records were unchanged and validated against the public metadata allowlist. |
 | 12 — Release, Pages and DOI | Preview deployed. v1.0.0 gates pending |
 
 Continue on `release/v1.0.0-preparation`. Keep each change tied to evidence and record fresh test results before publishing.

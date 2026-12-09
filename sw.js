@@ -1,1 +1,46 @@
-const CACHE="art4clue-preview-0.3.0-1";const FILES=["./index.html","./style.css","./app.js","./logic.js","./manifest.webmanifest","./icon.svg","./content.json","./artworks/45434.webp","./artworks/204758.webp","./artworks/253370.webp","./artworks/254502.webp","./artworks/337058.webp","./artworks/435702.webp","./artworks/436105.webp","./artworks/436282.webp","./artworks/436453.webp","./artworks/436575.webp","./artworks/437245.webp","./artworks/437310.webp","./artworks/437372.webp","./artworks/437536.webp","./artworks/437826.webp","./artworks/437881.webp","./artworks/437903.webp","./artworks/437986.webp","./artworks/459016.webp","./artworks/547802.webp"];self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES))));self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("art4clue-preview-")&&k!==CACHE).map(k=>caches.delete(k))))));self.addEventListener("fetch",e=>{const u=new URL(e.request.url);if(e.request.method!=="GET"||u.origin!==location.origin||!u.href.startsWith(self.registration.scope))return;if(e.request.mode==="navigate"){e.respondWith(caches.open(CACHE).then(c=>c.match("./index.html").then(r=>r||fetch(e.request))));return}e.respondWith(caches.open(CACHE).then(c=>c.match(e.request).then(r=>r||fetch(e.request))))});
+const CACHE_PREFIX = "art4clue-preview-";
+const CACHE = CACHE_PREFIX + "0.3.0-2";
+const ARTWORKS = [
+  204758, 253370, 254502, 337058, 435702, 436105, 436282, 436453, 436575,
+  437245, 437310, 437372, 437536, 437826, 437881, 437903, 437986, 45434, 459016, 547802
+];
+const SHELL = "./index.html";
+const FILES = [
+  SHELL, "./style.css", "./app.js", "./logic.js", "./manifest.webmanifest",
+  "./icon.svg", "./content.json", ...ARTWORKS.map(id => "./artworks/" + id + ".webp")
+];
+const urls = new Set(FILES.map(path => new URL(path, self.registration.scope).href));
+
+self.addEventListener("install", event => {
+  const requests = FILES.map(path => new Request(new URL(path, self.registration.scope), {
+    cache: "reload"
+  }));
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(requests)));
+});
+
+self.addEventListener("activate", event => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys
+      .filter(key => key.startsWith(CACHE_PREFIX) && key !== CACHE)
+      .map(key => caches.delete(key)));
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener("fetch", event => {
+  const { request } = event;
+  if (request.method !== "GET") return;
+  const url = new URL(request.url);
+  const scope = new URL(self.registration.scope);
+  const appNavigation = request.mode === "navigate" &&
+    url.origin === scope.origin &&
+    (url.pathname === scope.pathname || url.pathname === scope.pathname + "index.html");
+  if (!appNavigation && !urls.has(url.href)) return;
+
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+    const cached = await cache.match(appNavigation ? SHELL : request);
+    return cached ?? fetch(request);
+  })());
+});

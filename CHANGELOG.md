@@ -1,0 +1,14 @@
+# Changelog
+
+## Unreleased
+
+- Verified twenty Metropolitan Museum of Art records, completed the artwork credits and added accession numbers.
+- Recorded the differing completion dates for the Temple of Dendur in the evidence notes. Revised its core chronology item and twelve thematic levels.
+- Corrected the description of the drawing board in the Villers portrait and revised several descriptions against the published assets.
+- Improved keyboard navigation, focus after saving, and catalogue details on the results screen. Added evidence links to revised thematic feedback.
+- Updated the scoped offline cache and expanded the validation suite.
+
+## 0.3.0 — Web preview
+
+- Imported the bilingual web application, with 20 main cases, 200 thematic levels, 660 questions, 20 artwork images and 220 locked catalogue entries.
+- Published the preview with its baseline GitHub Actions validation.

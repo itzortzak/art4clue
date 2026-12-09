@@ -1,0 +1,154 @@
+import assert from "node:assert/strict";
+import { createServer } from "node:http";
+import { readFile } from "node:fs/promises";
+import { extname, resolve, sep } from "node:path";
+import { fileURLToPath } from "node:url";
+import { chromium, firefox, webkit } from "playwright";
+
+const root = fileURLToPath(new URL(".", import.meta.url));
+const types = {
+  ".html": "text/html",
+  ".css": "text/css",
+  ".js": "text/javascript",
+  ".json": "application/json",
+  ".webmanifest": "application/manifest+json",
+  ".svg": "image/svg+xml",
+  ".webp": "image/webp"
+};
+
+const server = createServer(async (req, res) => {
+  const path = new URL(req.url, "http://localhost").pathname;
+  const prefix = "/art4clue/";
+  const relativized = path.slice(prefix.length) || "index.html";
+  const file = resolve(root, relativized);
+  if (!path.startsWith(prefix) || !file.startsWith(resolve(root) + sep) || !types[extname(file)]) {
+    res.writeHead(404).end();
+    return;
+  }
+  try {
+    const body = await readFile(file);
+    res.writeHead(200, { "Content-Type": types[extname(file)] }).end(body);
+  } catch {
+    res.writeHead(404).end();
+  }
+});
+await new Promise((resolve, reject) => {
+  server.once("error", reject);
+  server.listen(0, "127.0.0.1", resolve);
+});
+const base = "http://127.0.0.1:" + server.address().port + "/art4clue/";
+const data = JSON.parse(await readFile(new URL("content.json", import.meta.url), "utf8"));
+const game = data.cases[0];
+const engines = { chromium, firefox, webkit };
+const sizes = [{ width: 320, height: 700 }, { width: 768, height: 1024 }, { width: 1440, height: 900 }];
+
+async function widthFits(page) {
+  const fits = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
+  assert.ok(fits, "Horizontal overflow at " + page.viewportSize().width + " on " + page.url());
+}
+
+async function assertPressed(link, val) {
+  assert.equal(await link.getAttribute("aria-current"), val);
+}
+
+async function browse(browser, viewport) {
+  const context = await browser.newContext({ viewport });
+  try {
+    const page = await context.newPage();
+    page.setDefaultTimeout(10_000);
+    const errors = [];
+    page.on("pageerror", error => errors.push(error.message));
+    await page.goto(base);
+    await page.getByRole("heading", { name: "Παρατήρησε. Ερμήνευσε. Ανακάλυψε." }).waitFor();
+    assert.equal(await page.locator("html").getAttribute("lang"), "el");
+    await widthFits(page);
+
+    const nav = page.getByRole("navigation");
+    await assertPressed(nav.getByRole("link", { name: "Αρχική", exact: true }), "page");
+    await page.locator("#skip").focus();
+    await page.keyboard.press("Enter");
+    assert.equal(await page.evaluate(() => document.activeElement.id), "main");
+    await page.locator("#language").selectOption("en");
+    assert.equal(await page.locator("html").getAttribute("lang"), "en");
+    await nav.getByRole("link", { name: "Thematic routes" }).click();
+    await page.getByRole("heading", { name: "Thematic routes", exact: true }).waitFor();
+    await widthFits(page);
+    await nav.getByRole("link", { name: "Main cases" }).click();
+    await page.getByRole("searchbox").fill(game.title.en);
+    await page.getByRole("button", { name: "Open " + game.title.en }).click();
+    await page.getByRole("heading", { name: game.title.en }).waitFor();
+    await widthFits(page);
+
+    const zoom = page.getByRole("button", { name: "Enlarge image" });
+    await zoom.click();
+    const dialog = page.getByRole("dialog");
+    await dialog.getByRole("button", { name: "Zoom in" }).click();
+    assert.equal(await dialog.locator("output").textContent(), "150%");
+    await page.keyboard.press("Escape");
+    await dialog.waitFor({ state: "hidden" });
+    assert.equal(await zoom.evaluate(el => el === document.activeElement), true);
+    await page.getByRole("button", { name: "Examine the artwork" }).click();
+    for (const [index, question] of game.questions.entries()) {
+      await page.getByRole("button", { name: question.options[question.correctIndex].en, exact: true }).click();
+      await page.getByRole("button", { name: "Check answer" }).click();
+      await page.getByText("Correct answer", { exact: true }).waitFor();
+      assert.equal(await page.evaluate(() => document.activeElement.id), "feedback");
+      await page.getByRole("button", { name: index === game.questions.length - 1 ? "Show result" : "Next question" }).click();
+    }
+    await page.getByRole("heading", { name: "Result: 100%" }).waitFor();
+    await page.getByText("Accession number JP1847").waitFor();
+    await page.getByRole("button", { name: "Add to museum" }).click();
+    assert.equal(await page.getByRole("button", { name: "Remove from museum" }).evaluate(el => el === document.activeElement), true);
+    await page.reload();
+    await nav.getByRole("link", { name: "My museum" }).click();
+    await page.getByRole("heading", { name: game.artwork.title.en }).waitFor();
+    await widthFits(page);
+
+    const locked = data.cases.find(entry => entry.access === "PREMIUM");
+    await page.goto(base + "#case/" + locked.id);
+    await page.getByRole("heading", { name: "ARTCLUE+" }).waitFor();
+    assert.equal(await page.locator("main img").count(), 0);
+    assert.equal(await page.getByRole("button", { name: "Examine the artwork" }).count(), 0);
+    assert.deepEqual(errors, []);
+  } finally {
+    await context.close();
+  }
+}
+
+async function offline(browser) {
+  const context = await browser.newContext();
+  try {
+    const page = await context.newPage();
+    await page.goto(base);
+    await page.waitForFunction(() => Boolean(navigator.serviceWorker?.controller));
+    await context.setOffline(true);
+    await page.goto(base + "?offline");
+    await page.getByRole("heading", { name: "Παρατήρησε. Ερμήνευσε. Ανακάλυψε." }).waitFor();
+    await page.waitForFunction(() => document.querySelector(".hero-art img")?.naturalWidth > 0);
+  } finally {
+    await context.close();
+  }
+}
+
+try {
+  const names = process.argv.slice(2);
+  for (const name of names.length ? names : Object.keys(engines)) {
+    assert.ok(engines[name], "Unknown browser engine: " + name);
+    const browser = await engines[name].launch();
+    try {
+      for (const size of sizes) {
+        await browse(browser, size);
+        console.log(name + " " + size.width + "×" + size.height + " passed");
+      }
+      // Playwright exposes offline networking interception in Chromium and WebKit.
+      if (name !== "firefox") {
+        await offline(browser);
+        console.log(name + " offline reload passed");
+      }
+    } finally {
+      await browser.close();
+    }
+  }
+} finally {
+  server.close();
+}
