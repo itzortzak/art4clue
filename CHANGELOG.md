@@ -4,7 +4,7 @@
 
 - Verified twenty Metropolitan Museum of Art records, completed the artwork credits and added accession numbers.
 - Recorded the differing completion dates for the Temple of Dendur in the evidence notes. Revised its core chronology item and twelve thematic levels.
-- Added work-specific applied questions throughout Architecture Through the Ages and Women Artists.
+- Added work-specific applied questions throughout Architecture Through the Ages, Women Artists and The Grand Tour and Neoclassicism.
 - Corrected the description of the drawing board in the Villers portrait and revised several descriptions against the published assets.
 - Improved keyboard navigation, focus after saving, and catalogue details on the results screen. Added evidence links to revised thematic feedback.
 - Updated the scoped offline cache, included install icons, and expanded the validation suite.

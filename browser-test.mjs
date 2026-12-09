@@ -104,6 +104,18 @@ async function browse(browser, viewport, audit) {
     await nav.getByRole("link", { name: "Thematic routes" }).click();
     await page.getByRole("heading", { name: "Thematic routes", exact: true }).waitFor();
     await widthFits(page);
+    const route = data.routes.find(item => item.id === "architecture-ages");
+    await page.getByRole("button", { name: "Open " + route.title.en }).click();
+    await page.getByRole("heading", { name: route.title.en, exact: true }).waitFor();
+    await assertPressed(nav.getByRole("link", { name: "Thematic routes" }), "page");
+    await page.getByLabel("Access filter").selectOption("PREMIUM");
+    assert.equal(await page.locator("main .locked-card").count(), 20);
+    await page.getByLabel("Access filter").selectOption("FREE");
+    assert.equal(await page.locator("main .exhibit-card").count(), 20);
+    const temple = data.cases.find(entry => entry.id === "route-architecture-ages-02");
+    await page.getByRole("button", { name: "Open " + temple.title.en }).click();
+    await page.getByRole("heading", { name: temple.title.en, exact: true }).waitFor();
+    await widthFits(page);
     await nav.getByRole("link", { name: "Main cases" }).click();
     await page.getByRole("searchbox").fill(game.title.en);
     await page.getByRole("button", { name: "Open " + game.title.en }).click();
@@ -123,6 +135,12 @@ async function browse(browser, viewport, audit) {
     if (audit) await accessibility(page, "quiz");
     for (const [index, question] of game.questions.entries()) {
       await page.getByRole("button", { name: question.options[question.correctIndex].en, exact: true }).click();
+      if (index === 0) {
+        await page.locator("#language").selectOption("el");
+        const selected = page.getByRole("button", { name: question.options[question.correctIndex].el, exact: true });
+        assert.equal(await selected.getAttribute("aria-pressed"), "true");
+        await page.locator("#language").selectOption("en");
+      }
       await page.getByRole("button", { name: "Check answer" }).click();
       await page.getByText("Correct answer", { exact: true }).waitFor();
       assert.equal(await page.evaluate(() => document.activeElement.id), "feedback");

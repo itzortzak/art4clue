@@ -22,9 +22,25 @@ Revised the third question in the remaining fifteen architecture levels. Each of
 
 Revised the applied question and corresponding feedback in all twenty public levels. The three Met collection records support close reading of Gentileschi’s dramatic composition, Bonheur’s observational practice and exhibition history, and Villers’s portrayal of drawing and the history of attribution. The links appear with the relevant feedback.
 
+## The Grand Tour and Neoclassicism
+
+All twenty public levels now have work-specific applied questions. Panini’s views trace the relation between travel, diplomatic patronage and the imagined gallery. Canova’s two versions of Perseus introduce attribution, the Apollo Belvedere and the Rondanini Medusa. Raimondi’s engraving distinguishes the roles of the designer and engraver, and David’s painting invites comparison with Plato’s account. Dendur’s levels distinguish late relocation and museum display from historical travel practices.
+
 ## Question bank findings
 
-The public bank contains 660 entries. Comparing English wording and unordered choices yields 463 distinct combinations after the changes, up from 454. A repeated combination can depend on the displayed artwork. For all 200 thematic levels, the keyed first and second answers agree with the artwork record’s attribution and medium, or the shared Augustan chronology for Dendur. This does not evaluate the plausibility of distractors. The automated test validates the stored answer and the uniqueness of option strings. Historical correctness and educational suitability still require item-level review. The thematic bank has 153 levels with generic third-question feedback remaining. Review each route against the displayed artwork and replace those items with specific observation, comparison and interpretation tasks before declaring the bank final.
+The public bank contains 660 entries. Comparing English wording and unordered choices yields 465 distinct combinations after the changes, up from 454. A repeated combination can depend on the displayed artwork. For all 200 thematic levels, the keyed first and second answers agree with the artwork record’s attribution and medium, or the shared Augustan chronology for Dendur. This does not evaluate the plausibility of distractors. The automated test validates the stored answer and the uniqueness of option strings. Historical correctness and educational suitability still require item-level review. The thematic bank has 137 levels with generic third-question feedback remaining. The next editorial pass begins with each route's third question and then revisits its repeated introductory and material questions. The seven routes still using generic third-question feedback are:
+
+| Route | Generic third questions |
+| --- | ---: |
+| Gods, Heroes and Symbols | 20 |
+| The Classical Body | 20 |
+| Reading Christian Art | 20 |
+| Renaissance Innovations | 20 |
+| Baroque Drama | 20 |
+| Modernity and the City | 20 |
+| Classical Antiquity and Its Afterlives | 17 |
+
+Review the level objective, displayed artwork, question, one keyed answer, both distractors, source and feedback together in both languages before declaring the bank final.
 
 ## References
 

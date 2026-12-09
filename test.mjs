@@ -121,3 +121,16 @@ test("manifest entry points are relative to the project and resolve locally", ()
   assert.equal(manifest.display, "standalone");
   for (const icon of manifest.icons) assert.ok(readFileSync(new URL(icon.src, import.meta.url)).length);
 });
+
+test("thematic recognition keys agree with the artwork record", () => {
+  for (const entry of free.filter(item => item.routeIds.length)) {
+    const [attribution, medium] = entry.questions;
+    const a = entry.artwork;
+    assert.equal(medium.options[medium.correctIndex].en, a.medium.en, entry.id);
+    if (a.metObjectId === 547802) {
+      assert.equal(attribution.options[attribution.correctIndex].en, "Roman Period, reign of Augustus");
+    } else {
+      assert.equal(attribution.options[attribution.correctIndex].en, a.artist.en, entry.id);
+    }
+  }
+});
