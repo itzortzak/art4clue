@@ -15,8 +15,8 @@
 | --- | --- |
 | 1 — Repository baseline | Verified and recorded |
 | 2–4 — Scientific, bilingual and artwork editing | Twenty catalogue records and local images reviewed. Dendur and Villers corrections completed. Revised the applied questions of all twenty levels in each of Architecture Through the Ages, Women Artists, The Grand Tour and Neoclassicism, and Gods, Heroes and Symbols. Remaining question and language review tracked in editorial notes. |
-| 5–6 — Learning design and interface | Targeted improvements in navigation, focus and artwork details. Full gameplay and design review pending. |
-| 7–9 — Technical, accessibility and QA | Five local tests and syntax checks passed. The browser suite passed in three engines including offline reload. Axe scans passed on the home screen in both themes, the artwork viewer, quiz and results. Full manual accessibility assessment is pending. See [QA_REPORT.md](QA_REPORT.md). |
+| 5–6 — Learning design and interface | Targeted improvements in navigation, focus, artwork details and earned achievements from local progress. Full gameplay and design review pending. |
+| 7–9 — Technical, accessibility and QA | Five local tests and syntax checks passed. Seven tests passed in the latest application commit’s GitHub Actions run. The browser suite passed in three engines including offline reload. Axe scans passed on the home screen in both themes, the artwork viewer, quiz and results. Full manual accessibility assessment is pending. See [QA_REPORT.md](QA_REPORT.md). |
 | 10 — Documentation and citation | Updated preview usage, citation, changelog, artwork documentation and privacy policy. |
 | 11 — Public distribution boundary | The 220 locked records were unchanged and validated against the public metadata allowlist. |
 | 12 — Release, Pages and DOI | Preview deployed and smoke-tested. v1.0.0 gates pending. No ARTCLUE Zenodo DOI located in the public search. |

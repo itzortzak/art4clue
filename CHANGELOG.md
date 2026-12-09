@@ -7,6 +7,7 @@
 - Added work-specific applied questions throughout Architecture Through the Ages, Women Artists, The Grand Tour and Neoclassicism, and Gods, Heroes and Symbols.
 - Corrected the description of the drawing board in the Villers portrait and revised several descriptions against the published assets.
 - Improved keyboard navigation, focus after saving, and catalogue details on the results screen. Added evidence links to revised thematic feedback.
+- Added achievements for a first completion, a first perfect result and completed thematic routes, derived from existing local progress.
 - Updated the scoped offline cache, included install icons, and expanded the validation suite.
 
 ## 0.3.0 — Web preview
