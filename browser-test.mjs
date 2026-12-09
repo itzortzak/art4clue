@@ -108,7 +108,8 @@ async function browse(browser, viewport, audit) {
     await widthFits(page);
     const route = data.routes.find(item => item.id === "architecture-ages");
     await page.getByRole("button", { name: "Open " + route.title.en }).click();
-    await page.getByRole("heading", { name: route.title.en, exact: true }).waitFor();
+    await page.getByRole("heading", { name: route.title.en, exact: true, level: 1 }).waitFor();
+    await page.getByRole("searchbox").waitFor();
     await assertPressed(nav.getByRole("link", { name: "Thematic routes" }), "page");
     assert.equal(await page.locator("main .exhibit-card").count(), 40);
     assert.equal(await page.getByLabel("Access filter").count(), 0);
