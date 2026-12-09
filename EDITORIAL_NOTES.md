@@ -26,13 +26,16 @@ Revised the applied question and corresponding feedback in all twenty public lev
 
 All twenty public levels now have work-specific applied questions. Panini’s views trace the relation between travel, diplomatic patronage and the imagined gallery. Canova’s two versions of Perseus introduce attribution, the Apollo Belvedere and the Rondanini Medusa. Raimondi’s engraving distinguishes the roles of the designer and engraver, and David’s painting invites comparison with Plato’s account. Dendur’s levels distinguish late relocation and museum display from historical travel practices.
 
+## Gods, Heroes and Symbols
+
+Revised the applied questions of all twenty levels. This pass distinguishes visible attributes from inferences about use, identifies the narrative moment represented in *Venus and Adonis* and *Perseus*, and relates Raimondi’s composition to the Judgement of Paris and its iconography. Eros’s modern support and the uncertainty about the original function of Hellenistic examples are treated explicitly. The source for each question is the linked museum entry.
+
 ## Question bank findings
 
-The public bank contains 660 entries. Comparing English wording and unordered choices yields 465 distinct combinations after the changes, up from 454. A repeated combination can depend on the displayed artwork. For all 200 thematic levels, the keyed first and second answers agree with the artwork record’s attribution and medium, or the shared Augustan chronology for Dendur. This does not evaluate the plausibility of distractors. The automated test validates the stored answer and the uniqueness of option strings. Historical correctness and educational suitability still require item-level review. The thematic bank has 137 levels with generic third-question feedback remaining. The next editorial pass begins with each route's third question and then revisits its repeated introductory and material questions. The seven routes still using generic third-question feedback are:
+The public bank contains 660 entries. Comparing English wording and unordered choices yields 465 distinct combinations after the changes, up from 454. A repeated combination can depend on the displayed artwork. For all 200 thematic levels, the keyed first and second answers agree with the artwork record’s attribution and medium, or the shared Augustan chronology for Dendur. This does not evaluate the plausibility of distractors. The automated test validates the stored answer and the uniqueness of option strings. Historical correctness and educational suitability still require item-level review. The thematic bank has 117 levels with generic third-question feedback remaining. The next editorial pass begins with each route's third question and then revisits its repeated introductory and material questions. The six routes still using generic third-question feedback are:
 
 | Route | Generic third questions |
 | --- | ---: |
-| Gods, Heroes and Symbols | 20 |
 | The Classical Body | 20 |
 | Reading Christian Art | 20 |
 | Renaissance Innovations | 20 |

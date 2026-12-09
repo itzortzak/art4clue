@@ -14,7 +14,7 @@
 | Stage | Status |
 | --- | --- |
 | 1 — Repository baseline | Verified and recorded |
-| 2–4 — Scientific, bilingual and artwork editing | Twenty catalogue records and local images reviewed. Dendur and Villers corrections completed. Revised the applied questions of all twenty levels in each of Architecture Through the Ages, Women Artists and The Grand Tour and Neoclassicism. Remaining question and language review tracked in editorial notes. |
+| 2–4 — Scientific, bilingual and artwork editing | Twenty catalogue records and local images reviewed. Dendur and Villers corrections completed. Revised the applied questions of all twenty levels in each of Architecture Through the Ages, Women Artists, The Grand Tour and Neoclassicism, and Gods, Heroes and Symbols. Remaining question and language review tracked in editorial notes. |
 | 5–6 — Learning design and interface | Targeted improvements in navigation, focus and artwork details. Full gameplay and design review pending. |
 | 7–9 — Technical, accessibility and QA | Five local tests and syntax checks passed. The browser suite passed in three engines including offline reload. Axe scans passed on the home screen in both themes, the artwork viewer, quiz and results. Full manual accessibility assessment is pending. See [QA_REPORT.md](QA_REPORT.md). |
 | 10 — Documentation and citation | Updated preview usage, citation, changelog, artwork documentation and privacy policy. |
@@ -25,7 +25,7 @@ Continue on `release/v1.0.0-preparation`. Keep each change tied to evidence and 
 
 ## Next executable step
 
-Open `content.json` on this branch and start with the 20 free entries whose `routeIds` contain `gods-symbols`. Review the visual evidence in each linked museum object and replace generic applied questions before checking the other two answers. Follow the remaining route counts in `EDITORIAL_NOTES.md`. Finish source and bilingual review, higher-resolution image validation and manual accessibility checks before tagging or merging for release.
+Open `content.json` on this branch and start with the 20 free entries whose `routeIds` contain `classical-body`. Review the visual evidence in each linked museum object and replace generic applied questions before checking the other two answers. Follow the remaining route counts in `EDITORIAL_NOTES.md`. Finish source and bilingual review, higher-resolution image validation and manual accessibility checks before tagging or merging for release.
 
 ## Zenodo after approval of archival terms
 
