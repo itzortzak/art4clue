@@ -1,0 +1,24 @@
+# ARTCLUE — Project status / Κατάσταση έργου
+
+## 1. Verified baseline — 2026-12-09
+
+- Public repository `itzortzak/art4clue`, default branch `main`, baseline commit [484bb71](https://github.com/itzortzak/art4clue/commit/484bb7130a9b25d6e9b5506de41291a956cca348). At inspection there were two commits, one branch and no GitHub releases.
+- Web preview 0.3.0. Parsed the public data: 20 main cases, 200 thematic levels across 10 routes, 660 questions, 20 distinct Met object IDs and 220 other catalogue entries.
+- GitHub reports success for [baseline validation](https://github.com/itzortzak/art4clue/actions/runs/48123155236) and [Pages deployment](https://github.com/itzortzak/art4clue/actions/runs/48123830746). End-user functionality of [the published site](https://itzortzak.github.io/art4clue/) requires a separate check.
+- The validation workflow covers two Node tests and syntax checks. The application already contains local progress, a gallery, a bilingual interface, a zoom dialog, a service worker, and a web manifest.
+- The 660 question records contain 500 distinct combinations of English prompt and ordered English options. This is a structural measure. The repetition and difficulty labels require editorial review in each route.
+- The current Met Dendur catalogue gives completion by 10 CE. Older educational material uses other dating. Review catalogue and publications together.
+
+## Release preparation
+
+| Stage | Status |
+| --- | --- |
+| 1 — Repository baseline | Verified and recorded |
+| 2–4 — Scientific, bilingual and artwork editing | Pending complete item-level review |
+| 5–6 — Learning design and interface | Pending gameplay and screen review |
+| 7–9 — Technical, accessibility and QA | Baseline CI recorded. New checks pending |
+| 10 — Documentation and citation | Preview README, image list and citation metadata exist |
+| 11 — Public distribution boundary | Baseline schema test exists. Independent distribution review pending |
+| 12 — Release, Pages and DOI | Preview deployed. v1.0.0 gates pending |
+
+Continue on `release/v1.0.0-preparation`. Keep each change tied to evidence and record fresh test results before publishing.
