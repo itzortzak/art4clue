@@ -7,14 +7,14 @@
 - GitHub reports success for [baseline validation](https://github.com/itzortzak/art4clue/actions/runs/48123155236) and [Pages deployment](https://github.com/itzortzak/art4clue/actions/runs/48123830746). End-user functionality of [the published site](https://itzortzak.github.io/art4clue/) requires a separate check.
 - The validation workflow covers two Node tests and syntax checks. The application already contains local progress, a gallery, a bilingual interface, a zoom dialog, a service worker, and a web manifest.
 - The 660 question records contain 500 distinct combinations of English prompt and ordered English options. This is a structural measure. The repetition and difficulty labels require editorial review in each route.
-- The current Met Dendur catalogue gives completion by 10 CE. Older educational material uses other dating. Review catalogue and publications together.
+- The current Met Dendur catalogue gives completion by 10 CE. Older educational material uses other dating. The Augustan dating is shared by the museum and the scholarly literature. See [EDITORIAL_NOTES.md](EDITORIAL_NOTES.md).
 
 ## Release preparation
 
 | Stage | Status |
 | --- | --- |
 | 1 — Repository baseline | Verified and recorded |
-| 2–4 — Scientific, bilingual and artwork editing | Pending complete item-level review |
+| 2–4 — Scientific, bilingual and artwork editing | Twenty catalogue records and local images reviewed. Dendur and Villers corrections completed. Remaining question and language review tracked in editorial notes. |
 | 5–6 — Learning design and interface | Pending gameplay and screen review |
 | 7–9 — Technical, accessibility and QA | Baseline CI recorded. New checks pending |
 | 10 — Documentation and citation | Preview README, image list and citation metadata exist |

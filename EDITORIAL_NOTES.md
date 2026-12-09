@@ -1,0 +1,27 @@
+# Editorial notes / Επιστημονική επιμέλεια
+
+## Temple of Dendur / Ναός του Ντεντούρ
+
+The Met’s collection entry for object 68.154 gives completion by 10 CE. Diana Craig Patch’s essay for the same institution dates construction to 15–10 BCE and completion to 10 BCE. An independent study places construction in the first century BCE, in the reign of Augustus (Martín Flores 2022: 212). The catalogue’s latest possible completion date is compatible with an earlier completion. The published sources examined here do not establish when or why the catalogue wording changed.
+
+The game uses the reign of Augustus in the caption and period questions. It presents both completion statements in the caption note and in the core case’s feedback. The twelve thematic levels featuring the temple now ask an artwork-specific third question, with a source link. These cover architectural observation, the Nubian salvage campaign, the museum setting and the continuity of Egyptian forms in the Roman period.
+
+## Catalogue and image review
+
+- Checked catalogue links, dates, materials, attributions, public-domain markings and credit lines against the twenty records listed in [ARTWORKS.md](ARTWORKS.md).
+- Added accession numbers and the place of custody to all repeated instances of the twenty works. Replaced fourteen generic museum credits with the collection’s credit lines. At the Met’s two differing date statements for Dendur, used the broader Augustan dating and included links. Kept the properties and titles of the 220 locked entries identical.
+- Matched the subject of each of the 20 repository WebP files visually to the item identified in the catalogue. The longest sides measure 599–625 pixels. The files are suitable for a gallery overview. Fine detail still requires a higher-resolution source. The review did not compare download checksums or document every crop.
+- Corrected the description of the bronze Eros, the gestures in the Gentileschi and Caravaggio paintings, and the drawing board on the lap of Villers’s sitter. Updated the relevant Villers question and explanation.
+- Used Naxian marble for the kouros in the caption and applicable material questions. Used wind-deposited sandstone for Dendur and updated the applicable options and feedback.
+
+## Question bank findings
+
+The public bank contains 660 entries. Comparing English wording and unordered choices yields 463 distinct combinations after the changes, up from 454. A repeated combination can depend on the displayed artwork. The automated test validates the stored answer and the uniqueness of option strings. Historical correctness and educational suitability still require item-level review. The thematic bank has 188 levels with generic third-question feedback remaining. Review each route against the displayed artwork and replace those items with specific observation, comparison and interpretation tasks before declaring the bank final.
+
+## References
+
+Martín Flores, A. (2022). The fate of expatriate temples: Ellesiya, Taffa, Dendur and Debod. *Trabajos de Egiptología. Papers on Ancient Egypt, 13*, 199–237. https://doi.org/10.25145/j.TdE.2022.13.06
+
+Patch, D. C. (2018, November 5). *A monumental gift to The Met*. The Metropolitan Museum of Art. https://www.metmuseum.org/essays/temple-of-dendur-gift-to-the-met
+
+The Metropolitan Museum of Art. (n.d.). *The Temple of Dendur* [Collection catalogue, accession no. 68.154]. https://www.metmuseum.org/art/collection/search/547802
