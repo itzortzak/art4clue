@@ -16,7 +16,12 @@ const types = {
   ".webp": "image/webp"
 };
 
+let simulateOffline = false;
 const server = createServer(async (req, res) => {
+  if (simulateOffline) {
+    req.socket.destroy();
+    return;
+  }
   const path = new URL(req.url, "http://localhost").pathname;
   const prefix = "/art4clue/";
   const relativized = path.slice(prefix.length) || "index.html";
@@ -121,11 +126,12 @@ async function offline(browser) {
     const page = await context.newPage();
     await page.goto(base);
     await page.waitForFunction(() => Boolean(navigator.serviceWorker?.controller));
-    await context.setOffline(true);
+    simulateOffline = true;
     await page.goto(base + "?offline");
     await page.getByRole("heading", { name: "Παρατήρησε. Ερμήνευσε. Ανακάλυψε." }).waitFor();
     await page.waitForFunction(() => document.querySelector(".hero-art img")?.naturalWidth > 0);
   } finally {
+    simulateOffline = false;
     await context.close();
   }
 }
@@ -140,11 +146,8 @@ try {
         await browse(browser, size);
         console.log(name + " " + size.width + "×" + size.height + " passed");
       }
-      // Playwright exposes offline networking interception in Chromium and WebKit.
-      if (name !== "firefox") {
-        await offline(browser);
-        console.log(name + " offline reload passed");
-      }
+      await offline(browser);
+      console.log(name + " offline reload passed");
     } finally {
       await browser.close();
     }
