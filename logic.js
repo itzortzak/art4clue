@@ -5,3 +5,15 @@ export function toggleSaved(previous={}){return {...previous,saved:!previous.sav
 
 export function zoomStep(value,direction){return Math.min(4,Math.max(1,Math.round((value+Math.sign(direction)*.5)*2)/2))}
 export function completion(cases,progress){return {count:cases.filter(c=>Number(progress[c.id]?.attempts)>0).length,total:cases.length}}
+
+export function achievementProgress(cases, routes, progress) {
+  const playable = cases.filter(entry => entry.access === "FREE");
+  const started = playable.some(entry => Number(progress[entry.id]?.attempts) > 0);
+  const perfect = playable.some(entry => progress[entry.id]?.best === 100);
+  const playableIds = new Set(playable.map(entry => entry.id));
+  const finishedRoutes = routes.filter(route => {
+    const ids = route.caseIds.filter(id => playableIds.has(id));
+    return ids.length > 0 && ids.every(id => Number(progress[id]?.attempts) > 0);
+  }).map(route => route.id);
+  return { started, perfect, finishedRoutes };
+}

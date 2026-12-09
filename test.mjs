@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
-import { completion, dailyCase, record, scorePercent, toggleSaved, zoomStep } from "./logic.js";
+import { achievementProgress, completion, dailyCase, record, scorePercent, toggleSaved, zoomStep } from "./logic.js";
 
 const read = path => readFileSync(new URL(path, import.meta.url), "utf8");
 const { cases, routes } = JSON.parse(read("./content.json"));
@@ -133,4 +133,20 @@ test("thematic recognition keys agree with the artwork record", () => {
       assert.equal(attribution.options[attribution.correctIndex].en, a.artist.en, entry.id);
     }
   }
+});
+
+test("achievements derive from established public progress", () => {
+  const route = routes[0];
+  const available = route.caseIds.filter(id => byId.get(id)?.access === "FREE");
+  const progress = Object.fromEntries(available.map(id => [id, { best: 66, attempts: 1 }]));
+  assert.deepEqual(achievementProgress(cases, routes, {}), {
+    started: false, perfect: false, finishedRoutes: []
+  });
+  assert.deepEqual(achievementProgress(cases, routes, progress), {
+    started: true, perfect: false, finishedRoutes: [route.id]
+  });
+  progress[available[0]].best = 100;
+  assert.equal(achievementProgress(cases, routes, progress).perfect, true);
+  delete progress[available[1]];
+  assert.deepEqual(achievementProgress(cases, routes, progress).finishedRoutes, []);
 });

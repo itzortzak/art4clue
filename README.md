@@ -8,11 +8,11 @@
 
 ## Παιχνίδι
 
-Επίλεξε γλώσσα και άνοιξε μια κύρια υπόθεση ή μια θεματική διαδρομή. Εξέτασε το έργο, μεγέθυνε την εικόνα και διάβασε την ανατροφοδότηση μετά από κάθε απάντηση. Στο αποτέλεσμα εμφανίζονται η βαθμολογία, η τεκμηρίωση του έργου και ο σύνδεσμος προς το μουσείο. Μπορείς να αποθηκεύσεις μια εγγραφή στο «Μουσείο μου».
+Επίλεξε γλώσσα και άνοιξε μια κύρια υπόθεση ή μια θεματική διαδρομή. Εξέτασε το έργο, μεγέθυνε την εικόνα και διάβασε την ανατροφοδότηση μετά από κάθε απάντηση. Στο αποτέλεσμα εμφανίζονται η βαθμολογία, η τεκμηρίωση του έργου και ο σύνδεσμος προς το μουσείο. Μπορείς να αποθηκεύσεις μια εγγραφή στο «Μουσείο μου», όπου εμφανίζονται και τα επιτεύγματά σου.
 
 ## How to play
 
-Choose a language, then open a main case or a thematic route. Examine the artwork, enlarge the image and read the feedback after each answer. The result screen gives the score, artwork details and the museum source. Save an entry to revisit it in My Museum.
+Choose a language, then open a main case or a thematic route. Examine the artwork, enlarge the image and read the feedback after each answer. The result screen gives the score, artwork details and the museum source. Save an entry to revisit it in My Museum, where achievements are displayed as you earn them.
 
 The public preview includes 20 main cases, 200 thematic levels, 660 question records, 20 artworks and 220 locked catalogue entries consisting of listing metadata only. The Android source and premium questions and answers are separate from this repository.
 

@@ -154,6 +154,7 @@ async function browse(browser, viewport, audit) {
     await page.reload();
     await nav.getByRole("link", { name: "My museum" }).click();
     await page.getByRole("heading", { name: game.artwork.title.en }).waitFor();
+    await page.getByText("First 100% score", { exact: true }).waitFor();
     await widthFits(page);
 
     const locked = data.cases.find(entry => entry.access === "PREMIUM");
